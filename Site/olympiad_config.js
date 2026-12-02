@@ -34,7 +34,7 @@ window.OLYMPIADS = {
     adminPasswordHash: "",
     autoDownload: true,
     fileName: "tasks.py",
-    backendUrl: "https://script.google.com/macros/s/AKfycbwr7bLmkFVuUPWyjWpheDIwhgOQFcz8AlVTwCRH0y9E1Q_3lCYlYdPRG0So1wiftEdV/exec",
+    backendUrl: "https://script.google.com/macros/s/AKfycbyNmogoZenhnfTU8eOoHGSTv3M8t8dvJgrhpm1dyvNZaVnha6Ify-3-Bygn6fvC_Xe0/exec",
     token: "step_olympiad_python_junior",
     autosaveSeconds: 10,
     disableCopyPaste: true,

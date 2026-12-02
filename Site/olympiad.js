@@ -60,7 +60,7 @@
     if (params.get("tool") === "ping") {
         const out = h("pre", { class: "ol-debug", text: "Перевірка…" });
         app.append(h("div", { class: "ol-card" }, h("h1", { text: "Перевірка зв'язку з сервером" }),
-            h("p", { text: "Перевіряються обидва канали: звичайний POST і запасний JSONP." }), out));
+            h("p", { text: "Перевіряються POST і JSONP-запасний канал." }), out));
         (async () => {
             const lines = [];
             const print = () => { out.textContent = lines.join("\n"); };
@@ -79,8 +79,8 @@
                 const data = await jsonp({ action: "ping", token: cfg.token }, 15000);
                 lines.push("GET (JSONP): " + (data && data.ok ? "OK" : "відповідь без ok: " + JSON.stringify(data)) + " (" + (Date.now() - t0) + " мс)");
             } catch (e) { lines.push("GET (JSONP): ПОМИЛКА — " + errText(e)); }
-            lines.push("", "Якщо POST дає помилку, а JSONP — OK, сторінка працюватиме через запасний канал.",
-                "Якщо обидва дають помилку: перевірте розгортання (доступ «Усі», нова версія) і дозвіл доменів у SEB.");
+            lines.push("", "Якщо POST дає помилку, але JSONP працює, сторінка може використовувати запасний канал.",
+                "Якщо обидва канали не працюють: перевірте URL розгортання, доступ «Усі», нову версію та мережеві дозволи SEB.");
             print();
         })();
         return;
